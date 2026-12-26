@@ -148,7 +148,7 @@ AMETHYST_DEFS = AMETHYST_DEFS.replace('<linearGradient id="gold" x1="0%" y1="0%"
 
 def apply_amethyst(inner: str) -> str:
     for o, n in [
-        ("#352A5C", "#1F1644"),
+        ("#1E153E", "#1F1644"),
         ("#FFFFFF", "#FFFFFF"),
         ("#E9E2F8", "#6B5BB0"),
         ("#C9BCEB", "#2D225E"),
@@ -171,7 +171,7 @@ def dragon_crystal_gem(cx: float, cy: float, r: float, rot: float = 0.0, sw: flo
     p_glow = f'<circle cx="0" cy="0" r="{r*1.22:.2f}" fill="url(#gemGlow)"/>' if glow else ""
     return f'''<g transform="translate({cx:.2f},{cy:.2f}) rotate({rot:.2f})">
       {p_glow}
-      <polygon points="{pts}" fill="url(#gold)" stroke="#352A5C" stroke-width="{sw:.2f}" stroke-linejoin="round"/>
+      <polygon points="{pts}" fill="url(#gold)" stroke="#1E153E" stroke-width="{sw:.2f}" stroke-linejoin="round"/>
       <polygon points="0,{-r*0.76:.2f} {w*0.72:.2f},0 0,0" fill="#FFFFFF"/>
       <polygon points="0,{-r*0.76:.2f} {-w*0.72:.2f},0 0,0" fill="#D8CEFF"/>
       <polygon points="{w*0.72:.2f},0 0,{r*0.76:.2f} 0,0" fill="#A694F2"/>
@@ -180,7 +180,7 @@ def dragon_crystal_gem(cx: float, cy: float, r: float, rot: float = 0.0, sw: flo
     </g>'''
 
 
-def sparkle_svg(cx: float, cy: float, r: float, fill: str = "#EDE6FF", stroke: str = "#352A5C", sw: float = 2.2) -> str:
+def sparkle_svg(cx: float, cy: float, r: float, fill: str = "#EDE6FF", stroke: str = "#1E153E", sw: float = 2.2) -> str:
     d = f"M {cx:.2f},{cy-r:.2f} Q {cx:.2f},{cy:.2f} {cx+r:.2f},{cy:.2f} Q {cx:.2f},{cy:.2f} {cx:.2f},{cy+r:.2f} Q {cx:.2f},{cy:.2f} {cx-r:.2f},{cy:.2f} Q {cx:.2f},{cy:.2f} {cx:.2f},{cy-r:.2f} Z"
     return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
 
@@ -191,10 +191,10 @@ def dragon_horn_pair(cx: float, cy: float, scale: float = 1.0, rot: float = 0.0)
     hr = "M 14,10 Q 28,-4 24,-28 Q 18,-18 10,-8 Q 6,0 6,10 Z"
     return f'''<g transform="translate({cx:.2f},{cy:.2f}) rotate({rot:.2f}) scale({scale:.3f})">
       <path d="{hl}" fill="url(#wingOuter)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
-      <path d="{hl}" fill="url(#wingOuter)" stroke="#352A5C" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="{hl}" fill="url(#wingOuter)" stroke="#1E153E" stroke-width="3.8" stroke-linejoin="round"/>
       <path d="M -21,-8 L -11,-4 M -22,-16 L -14,-13" stroke="#9B8EC8" stroke-width="2.4" stroke-linecap="round"/>
       <path d="{hr}" fill="url(#wingOuter)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
-      <path d="{hr}" fill="url(#wingOuter)" stroke="#352A5C" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="{hr}" fill="url(#wingOuter)" stroke="#1E153E" stroke-width="3.8" stroke-linejoin="round"/>
       <path d="M 21,-8 L 11,-4 M 22,-16 L 14,-13" stroke="#9B8EC8" stroke-width="2.4" stroke-linecap="round"/>
     </g>'''
 
@@ -204,10 +204,10 @@ def dragon_wing_pair(cx: float, cy: float, scale: float = 1.0, rot: float = 0.0)
     wr = "M 8,4 L 26,-16 Q 44,-14 52,-2 Q 38,2 32,14 Q 22,6 12,14 Z"
     return f'''<g transform="translate({cx:.2f},{cy:.2f}) rotate({rot:.2f}) scale({scale:.3f})">
       <path d="{wl}" fill="url(#wingOuter)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
-      <path d="{wl}" fill="url(#wingOuter)" stroke="#352A5C" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="{wl}" fill="url(#wingOuter)" stroke="#1E153E" stroke-width="3.8" stroke-linejoin="round"/>
       <path d="M -11,6 L -26,-8 Q -37,-7 -42,1 Q -32,2 -28,9 Q -20,4 -14,9 Z" fill="url(#wingInner)"/>
       <path d="{wr}" fill="url(#wingOuter)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
-      <path d="{wr}" fill="url(#wingOuter)" stroke="#352A5C" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="{wr}" fill="url(#wingOuter)" stroke="#1E153E" stroke-width="3.8" stroke-linejoin="round"/>
       <path d="M 11,6 L 26,-8 Q 37,-7 42,1 Q 32,2 28,9 Q 20,4 14,9 Z" fill="url(#wingInner)"/>
     </g>'''
 
@@ -216,25 +216,25 @@ def normal_arrow_body(scale: float = 1.0, with_dangles: bool = True) -> str:
     d_outer = "M 16,16 L 16,168 L 58,128 L 94,186 L 122,170 L 87,113 L 146,110 Z"
     horns = f'''<g transform="translate(88,58) rotate(36)">
       <path d="M -6,4 L -24,-18 Q -42,-16 -52,0 Q -38,2 -32,14 Q -22,6 -12,14 Z" fill="url(#wingOuter)" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
-      <path d="M -6,4 L -24,-18 Q -42,-16 -52,0 Q -38,2 -32,14 Q -22,6 -12,14 Z" fill="url(#wingOuter)" stroke="#352A5C" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M -6,4 L -24,-18 Q -42,-16 -52,0 Q -38,2 -32,14 Q -22,6 -12,14 Z" fill="url(#wingOuter)" stroke="#1E153E" stroke-width="4.2" stroke-linejoin="round"/>
       <path d="M 6,4 L 28,-20 Q 48,-16 58,0 Q 42,2 36,16 Q 24,8 12,14 Z" fill="url(#wingOuter)" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
-      <path d="M 6,4 L 28,-20 Q 48,-16 58,0 Q 42,2 36,16 Q 24,8 12,14 Z" fill="url(#wingOuter)" stroke="#352A5C" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M 6,4 L 28,-20 Q 48,-16 58,0 Q 42,2 36,16 Q 24,8 12,14 Z" fill="url(#wingOuter)" stroke="#1E153E" stroke-width="4.2" stroke-linejoin="round"/>
       <path d="M 10,6 L 28,-10 Q 40,-8 46,2 Q 36,2 30,9 Q 21,4 12,9 Z" fill="url(#wingInner)"/>
     </g>'''
     dangles = ""
     if with_dangles:
         dangles = f'''
         <line x1="112" y1="174" x2="119" y2="204" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-        <line x1="112" y1="174" x2="119" y2="204" stroke="#352A5C" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="112" y1="174" x2="119" y2="204" stroke="#1E153E" stroke-width="6.5" stroke-linecap="round"/>
         <line x1="112" y1="174" x2="119" y2="204" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round"/>
         {dragon_crystal_gem(120, 214, 15, rot=0, sw=2.6, glow=True)}
-        {sparkle_svg(152, 194, 11, fill="#DCD2FF", stroke="#352A5C", sw=2.4)}
+        {sparkle_svg(152, 194, 11, fill="#DCD2FF", stroke="#1E153E", sw=2.4)}
         '''
     return f'''<g transform="translate(16,16) scale({scale:.4f}) translate(-16,-16)">
       {dangles}
       {horns}
-      <path d="{d_outer}" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
-      <path d="{d_outer}" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="9" stroke-linejoin="round"/>
+      <path d="{d_outer}" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+      <path d="{d_outer}" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="9" stroke-linejoin="round"/>
       <path d="M 22,29 L 22,152 L 58,118 Z" fill="#E9E2F8"/>
       <path d="M 22,29 L 58,118 L 130,105 Z" fill="#C9BCEB"/>
       <path d="M 20,25 L 20,156 L 58,120 L 94,179 L 114,167 L 80,108 L 136,105 Z" fill="none" stroke="url(#gold)" stroke-width="6.5" stroke-linejoin="round"/>
@@ -268,7 +268,7 @@ def svg_02_help() -> str:
       {normal_arrow_body(0.80, False)}
       {dragon_horn_pair(182, 102, scale=1.08)}
       <path d="{q}" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
-      <path d="{q}" fill="none" stroke="#352A5C" stroke-width="34" stroke-linecap="round"/>
+      <path d="{q}" fill="none" stroke="#1E153E" stroke-width="34" stroke-linecap="round"/>
       <path d="{q}" fill="none" stroke="url(#gold)" stroke-width="23" stroke-linecap="round"/>
       <path d="M 152,118 C 160,105 202,104 210,120" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.88"/>
       {dragon_crystal_gem(182, 222, 19, rot=0, sw=3.2, glow=True)}
@@ -287,12 +287,12 @@ def svg_03_working(frame: int, total: int = 12) -> str:
         <image href="{ASSETS['tail']}" x="-8" y="-76" width="110" height="110" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle cx="170" cy="178" r="46" fill="none" stroke="#FFFFFF" stroke-width="14" opacity="0.92"/>
-      <circle cx="170" cy="178" r="46" fill="rgba(242,238,255,0.88)" stroke="#352A5C" stroke-width="9"/>
+      <circle cx="170" cy="178" r="46" fill="rgba(242,238,255,0.88)" stroke="#1E153E" stroke-width="9"/>
       <circle cx="170" cy="178" r="46" fill="none" stroke="url(#crystalRing)" stroke-width="5.5" stroke-dasharray="48 16" transform="rotate({orbit:.2f},170,178)"/>
       <circle cx="170" cy="178" r="35" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-dasharray="8 8" transform="rotate({-orbit*0.5:.2f},170,178)"/>
       {dragon_crystal_gem(170, 178, 30, rot=t*360.0, sw=3.2, glow=True)}
-      {sparkle_svg(ox1, oy1, 12, fill="#D8CEFF", stroke="#352A5C", sw=2.4)}
-      <circle cx="{ox2:.2f}" cy="{oy2:.2f}" r="9" fill="#FFFFFF" stroke="#352A5C" stroke-width="2.4"/>
+      {sparkle_svg(ox1, oy1, 12, fill="#D8CEFF", stroke="#1E153E", sw=2.4)}
+      <circle cx="{ox2:.2f}" cy="{oy2:.2f}" r="9" fill="#FFFFFF" stroke="#1E153E" stroke-width="2.4"/>
     </g>'''
 
 
@@ -319,14 +319,14 @@ def svg_04_busy(frame: int, total: int = 16) -> str:
         if i % 2 == 0:
             orbits.append(dragon_crystal_gem(px, py, 10 + 2.5 * math.sin(t * 4 * math.pi + i), rot=orbit + i * 45, sw=2.4, glow=False))
         else:
-            orbits.append(sparkle_svg(px, py, 13 + 3.5 * math.sin(t * 4 * math.pi + i), fill="#FFFFFF", stroke="#352A5C", sw=2.4))
+            orbits.append(sparkle_svg(px, py, 13 + 3.5 * math.sin(t * 4 * math.pi + i), fill="#FFFFFF", stroke="#1E153E", sw=2.4))
     return f'''<g filter="url(#drop)">
       <g transform="translate(154,154) rotate({wag - 24:.2f})">
         <image href="{ASSETS['tail']}" x="-14" y="-92" width="128" height="128" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle cx="128" cy="128" r="92" fill="none" stroke="#FFFFFF" stroke-width="11" opacity="0.90"/>
       <circle cx="128" cy="128" r="92" fill="none" stroke="url(#crystalRing)" stroke-width="6.5" stroke-dasharray="58 22" transform="rotate({orbit:.2f},128,128)"/>
-      <circle cx="128" cy="128" r="82" fill="none" stroke="#352A5C" stroke-width="3" stroke-dasharray="10 10" transform="rotate({-orbit:.2f},128,128)"/>
+      <circle cx="128" cy="128" r="82" fill="none" stroke="#1E153E" stroke-width="3" stroke-dasharray="10 10" transform="rotate({-orbit:.2f},128,128)"/>
       <g transform="translate(128,{128+bob+edy:.2f}) rotate({tilt:.2f}) scale({sx:.3f},{sy:.3f}) translate(-128,-128)">
         <image href="{ASSETS[ak]}" x="40" y="36" width="176" height="176" preserveAspectRatio="xMidYMid meet"/>
       </g>
@@ -339,15 +339,15 @@ def svg_05_precision() -> str:
     for a in (0, 90, 180, 270):
         arms.append(f'''<g transform="translate(128,128) rotate({a})">
           <polygon points="0,-108 11,-34 0,-22 -11,-34" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
-          <polygon points="0,-108 11,-34 0,-22 -11,-34" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="5.5" stroke-linejoin="round"/>
+          <polygon points="0,-108 11,-34 0,-22 -11,-34" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="5.5" stroke-linejoin="round"/>
           <polygon points="0,-96 4.5,-38 0,-28 -4.5,-38" fill="url(#gold)"/>
         </g>''')
     return f'''<g filter="url(#drop)">
       <circle cx="128" cy="128" r="64" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.92"/>
-      <circle cx="128" cy="128" r="64" fill="none" stroke="#352A5C" stroke-width="6.5" stroke-dasharray="22 14"/>
+      <circle cx="128" cy="128" r="64" fill="none" stroke="#1E153E" stroke-width="6.5" stroke-dasharray="22 14"/>
       <circle cx="128" cy="128" r="64" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-dasharray="22 14"/>
       {''.join(arms)}
-      <circle cx="128" cy="128" r="10" fill="#B89CFF" stroke="#352A5C" stroke-width="2.6"/>
+      <circle cx="128" cy="128" r="10" fill="#B89CFF" stroke="#1E153E" stroke-width="2.6"/>
       <circle cx="128" cy="128" r="3.5" fill="#FFFFFF"/>
     </g>'''
 
@@ -356,13 +356,13 @@ def svg_06_text() -> str:
     d = "M 86,32 L 106,24 L 128,42 L 150,24 L 170,32 L 155,51 L 137,54 L 137,202 L 166,210 L 166,230 L 90,230 L 90,210 L 119,202 L 119,54 L 101,51 Z"
     prism = "M 128,104 L 136,128 L 128,152 L 120,128 Z"
     return f'''<g filter="url(#drop)">
-      <path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
-      <path d="{d}" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="7" stroke-linejoin="round"/>
+      <path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+      <path d="{d}" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="7" stroke-linejoin="round"/>
       <path d="M 96,35 L 116,42 L 102,46 Z" fill="url(#wingInner)"/>
       <path d="M 160,35 L 140,42 L 154,46 Z" fill="url(#wingInner)"/>
       <rect x="124.5" y="48" width="7" height="162" rx="3.5" fill="url(#gold)"/>
       <rect x="97" y="216" width="62" height="7" rx="3.5" fill="url(#gold)"/>
-      <path d="{prism}" fill="url(#crystalRing)" stroke="#352A5C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="{prism}" fill="url(#crystalRing)" stroke="#1E153E" stroke-width="3.2" stroke-linejoin="round"/>
       <polygon points="128,110 132,128 128,146 124,128" fill="#FFFFFF" opacity="0.86"/>
     </g>'''
 
@@ -371,18 +371,18 @@ def svg_07_handwriting() -> str:
     return f'''<g filter="url(#drop)">
       <g transform="translate(24,232) rotate(-45)">
         <path d="M 206,-6 Q 238,-38 258,-22 Q 238,-2 222,12 Z" fill="url(#wingInner)" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M 206,-6 Q 238,-38 258,-22 Q 238,-2 222,12 Z" fill="url(#wingInner)" stroke="#352A5C" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M 206,-6 Q 238,-38 258,-22 Q 238,-2 222,12 Z" fill="url(#wingInner)" stroke="#1E153E" stroke-width="3.5" stroke-linejoin="round"/>
         <path d="M 0,0 L 58,-22 L 204,-20 L 214,0 L 204,20 L 58,22 Z" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/>
-        <path d="M 0,0 L 56,-21 L 56,21 Z" fill="url(#gold)" stroke="#352A5C" stroke-width="6.5" stroke-linejoin="round"/>
-        <line x1="0" y1="0" x2="36" y2="0" stroke="#352A5C" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="38" cy="0" r="5" fill="#352A5C"/>
-        <path d="M 56,-21 L 198,-19 L 210,0 L 198,19 L 56,21 Z" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="6.5" stroke-linejoin="round"/>
+        <path d="M 0,0 L 56,-21 L 56,21 Z" fill="url(#gold)" stroke="#1E153E" stroke-width="6.5" stroke-linejoin="round"/>
+        <line x1="0" y1="0" x2="36" y2="0" stroke="#1E153E" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="38" cy="0" r="5" fill="#1E153E"/>
+        <path d="M 56,-21 L 198,-19 L 210,0 L 198,19 L 56,21 Z" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="6.5" stroke-linejoin="round"/>
         <polygon points="58,-15 196,-14 196,-2 58,-2" fill="#E9E2F8"/>
-        <rect x="54" y="-23" width="14" height="46" rx="4" fill="url(#gold)" stroke="#352A5C" stroke-width="4"/>
-        <rect x="176" y="-22" width="14" height="44" rx="4" fill="url(#gold)" stroke="#352A5C" stroke-width="4"/>
+        <rect x="54" y="-23" width="14" height="46" rx="4" fill="url(#gold)" stroke="#1E153E" stroke-width="4"/>
+        <rect x="176" y="-22" width="14" height="44" rx="4" fill="url(#gold)" stroke="#1E153E" stroke-width="4"/>
         <path d="M 88,-18 L 116,18 M 126,-18 L 154,18" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
         {dragon_crystal_gem(214, 0, 31, rot=90, sw=3.6, glow=True)}
-        {sparkle_svg(10, -24, 9, fill="#DCD2FF", stroke="#352A5C", sw=2.2)}
+        {sparkle_svg(10, -24, 9, fill="#DCD2FF", stroke="#1E153E", sw=2.2)}
       </g>
     </g>'''
 
@@ -392,13 +392,13 @@ def svg_08_unavailable() -> str:
       {dragon_horn_pair(128, 52, scale=1.55)}
       {dragon_wing_pair(128, 60, scale=1.35)}
       <circle cx="128" cy="136" r="78" fill="none" stroke="#FFFFFF" stroke-width="38"/>
-      {sparkle_svg(160, 102, 9.5, fill="#E0D6FF", stroke="#352A5C", sw=2.0)}
-      <circle cx="96" cy="170" r="7.5" fill="#FFFFFF" stroke="#352A5C" stroke-width="2.0"/>
+      {sparkle_svg(160, 102, 9.5, fill="#E0D6FF", stroke="#1E153E", sw=2.0)}
+      <circle cx="96" cy="170" r="7.5" fill="#FFFFFF" stroke="#1E153E" stroke-width="2.0"/>
       <line x1="76" y1="84" x2="180" y2="188" stroke="#FFFFFF" stroke-width="31" stroke-linecap="round"/>
-      <line x1="76" y1="84" x2="180" y2="188" stroke="#352A5C" stroke-width="24" stroke-linecap="round"/>
+      <line x1="76" y1="84" x2="180" y2="188" stroke="#1E153E" stroke-width="24" stroke-linecap="round"/>
       <line x1="76" y1="84" x2="180" y2="188" stroke="url(#crimson)" stroke-width="15" stroke-linecap="round"/>
       <line x1="84" y1="92" x2="172" y2="180" stroke="#FFC4D2" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
-      <circle cx="128" cy="136" r="78" fill="none" stroke="#352A5C" stroke-width="28"/>
+      <circle cx="128" cy="136" r="78" fill="none" stroke="#1E153E" stroke-width="28"/>
       <circle cx="128" cy="136" r="78" fill="none" stroke="url(#bodyGrad)" stroke-width="19"/>
       <circle cx="128" cy="136" r="87" fill="none" stroke="url(#gold)" stroke-width="4.2"/>
       <circle cx="128" cy="136" r="69" fill="none" stroke="url(#gold)" stroke-width="4.0"/>
@@ -410,7 +410,7 @@ def double_arrow_svg(angle: float) -> str:
     return f'''<g filter="url(#drop)">
       <g transform="translate(128,128) rotate({angle})">
         <path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/>
-        <path d="{d}" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="8" stroke-linejoin="round"/>
+        <path d="{d}" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="8" stroke-linejoin="round"/>
         <polygon points="0,-96 -26,-56 -11,-59 -11,59 -26,56 0,96" fill="#E9E2F8" opacity="0.62"/>
         <line x1="0" y1="-82" x2="0" y2="82" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
         <path d="M -20,-60 L 0,-90 L 20,-60 M -20,60 L 0,90 L 20,60" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -424,7 +424,7 @@ def svg_13_move() -> str:
     for a in (0, 90, 180, 270):
         arms.append(f'''<g transform="translate(128,128) rotate({a})">
           <path d="M 0,-108 L 32,-64 L 13,-67 L 13,-24 L -13,-24 L -13,-67 L -32,-64 Z" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
-          <path d="M 0,-108 L 32,-64 L 13,-67 L 13,-24 L -13,-24 L -13,-67 L -32,-64 Z" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="7.5" stroke-linejoin="round"/>
+          <path d="M 0,-108 L 32,-64 L 13,-67 L 13,-24 L -13,-24 L -13,-67 L -32,-64 Z" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="7.5" stroke-linejoin="round"/>
           <path d="M -18,-66 L 0,-92 L 18,-66" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
           <line x1="0" y1="-86" x2="0" y2="-32" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
         </g>''')
@@ -436,7 +436,7 @@ def svg_14_alternate() -> str:
     return f'''<g filter="url(#drop)">
       {dragon_wing_pair(128, 182, scale=1.35, rot=180)}
       <path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linejoin="round"/>
-      <path d="{d}" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="8.5" stroke-linejoin="round"/>
+      <path d="{d}" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="8.5" stroke-linejoin="round"/>
       <polygon points="128,28 128,224 110,210 110,118 74,124" fill="#E9E2F8" opacity="0.62"/>
       <path d="M 128,34 L 180,124 L 144,117 L 144,210 L 128,222 L 112,210 L 112,117 L 76,124 Z" fill="none" stroke="url(#gold)" stroke-width="5.5" stroke-linejoin="round"/>
       {dragon_crystal_gem(128, 124, 25, 0, 3.2, True)}
@@ -450,14 +450,14 @@ def glove_hand_base() -> str:
           "L 74,196 Q 52,190 36,158 L 20,128 Q 14,114 26,108 Q 38,104 48,120 Z")
     return f'''
       <path d="{hp}" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="{hp}" fill="url(#gloveGrad)" stroke="#352A5C" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="{hp}" fill="url(#gloveGrad)" stroke="#1E153E" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M 78,94 L 78,118 M 108,100 L 108,124 M 138,112 L 136,132" stroke="#8E80BA" stroke-width="4" stroke-linecap="round"/>
       <path d="M 64,138 Q 98,130 132,144" fill="none" stroke="#C6BDE0" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M 62,188 L 152,188 L 158,218 Q 108,232 56,218 Z" fill="url(#bodyGrad)" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
-      <path d="M 62,188 L 152,188 L 158,218 Q 108,232 56,218 Z" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M 62,188 L 152,188 L 158,218 Q 108,232 56,218 Z" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="6" stroke-linejoin="round"/>
       <path d="M 62,193 Q 108,204 152,193" fill="none" stroke="url(#gold)" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M 60,213 Q 108,225 154,213" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
-      {sparkle_svg(108, 204, 11, fill="#DCD2FF", stroke="#352A5C", sw=2.2)}
+      {sparkle_svg(108, 204, 11, fill="#DCD2FF", stroke="#1E153E", sw=2.2)}
     '''
 
 
@@ -467,7 +467,7 @@ def svg_15_link(frame: int, total: int = 10) -> str:
     sc = 0.88 + 0.24 * w
     return f'''<g filter="url(#drop)">
       <g transform="translate(26,38) rotate({w*14:.2f}) scale({sc:.3f})">{dragon_crystal_gem(0, 0, 18, 0, 2.8, True)}</g>
-      {sparkle_svg(100, 30, 9.5*sc, fill="#EDE6FF", stroke="#352A5C", sw=2.2)}
+      {sparkle_svg(100, 30, 9.5*sc, fill="#EDE6FF", stroke="#1E153E", sw=2.2)}
       <g transform="translate(158,196) rotate({w*16 - 28:.2f})">
         <image href="{ASSETS['tail']}" x="-8" y="-86" width="118" height="118" preserveAspectRatio="xMidYMid meet"/>
       </g>
@@ -482,10 +482,10 @@ def svg_16_pin() -> str:
     pd = "M 184,116 C 154,116 132,138 132,166 C 132,202 184,238 184,238 C 184,238 236,202 236,166 C 236,138 214,116 184,116 Z"
     pi = "M 184,124 C 159,124 140,142 140,166 C 140,196 184,228 184,228 C 184,228 228,196 228,166 C 228,142 209,124 184,124 Z"
     return f'''<g filter="url(#drop)">
-      {sparkle_svg(100, 30, 9, fill="#DCD2FF", stroke="#352A5C", sw=2.2)}
+      {sparkle_svg(100, 30, 9, fill="#DCD2FF", stroke="#1E153E", sw=2.2)}
       {glove_hand_base()}
       <path d="{pd}" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
-      <path d="{pd}" fill="url(#bodyGrad)" stroke="#352A5C" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="{pd}" fill="url(#bodyGrad)" stroke="#1E153E" stroke-width="7.5" stroke-linejoin="round"/>
       <path d="{pi}" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linejoin="round"/>
       <circle cx="184" cy="164" r="29" fill="#E9E2F8" stroke="url(#gold)" stroke-width="4.5"/>
       {dragon_crystal_gem(184, 164, 21, 0, 2.8, True)}
@@ -494,16 +494,16 @@ def svg_16_pin() -> str:
 
 def svg_17_person() -> str:
     return f'''<g filter="url(#drop)">
-      {sparkle_svg(100, 30, 9, fill="#DCD2FF", stroke="#352A5C", sw=2.2)}
+      {sparkle_svg(100, 30, 9, fill="#DCD2FF", stroke="#1E153E", sw=2.2)}
       {glove_hand_base()}
       {dragon_horn_pair(184, 134, scale=0.92)}
       <circle cx="184" cy="182" r="54" fill="#FFFFFF"/>
-      <circle cx="184" cy="182" r="50" fill="url(#bodyLight)" stroke="#352A5C" stroke-width="5.5"/>
+      <circle cx="184" cy="182" r="50" fill="url(#bodyLight)" stroke="#1E153E" stroke-width="5.5"/>
       <g clip-path="url(#clipPerson)">
         <image href="{ASSETS['busy_happy_idle']}" x="131" y="130" width="106" height="106" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle cx="184" cy="182" r="46" fill="none" stroke="url(#gold)" stroke-width="6"/>
-      <circle cx="184" cy="182" r="50" fill="none" stroke="#352A5C" stroke-width="3.2"/>
+      <circle cx="184" cy="182" r="50" fill="none" stroke="#1E153E" stroke-width="3.2"/>
     </g>'''
 
 
