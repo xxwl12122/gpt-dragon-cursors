@@ -109,8 +109,8 @@ def write_ani(
     cur_frames_bytes: List[bytes],
     jiffies: int = 4,
     rates: Optional[List[int]] = None,
-    title: str = "DeepSeek Whale Cursor",
-    author: str = "DeepSeek Whale Cursors",
+    title: str = "GPT Dragon Cursor",
+    author: str = "GPT Dragon Cursors",
 ) -> None:
     """Write a spec-compliant Windows RIFF ACON .ani animated cursor file."""
     n = len(cur_frames_bytes)
