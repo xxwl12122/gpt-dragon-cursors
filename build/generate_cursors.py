@@ -283,8 +283,8 @@ def svg_03_working(frame: int, total: int = 12) -> str:
     ox2, oy2 = 170 + 44 * math.cos(math.radians(orbit + 180)), 178 + 44 * math.sin(math.radians(orbit + 180))
     return f'''<g filter="url(#drop)">
       {normal_arrow_body(0.80, False)}
-      <g transform="translate(174,174) rotate({wag - 28:.2f})">
-        <image href="{ASSETS['tail']}" x="-8" y="-76" width="110" height="110" preserveAspectRatio="xMidYMid meet"/>
+      <g transform="translate(164,174) rotate({wag - 28:.2f})">
+        <image href="{ASSETS['tail']}" x="-10" y="-72" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle cx="170" cy="178" r="46" fill="none" stroke="#FFFFFF" stroke-width="14" opacity="0.92"/>
       <circle cx="170" cy="178" r="46" fill="rgba(242,238,255,0.88)" stroke="#1E153E" stroke-width="9"/>
@@ -321,8 +321,8 @@ def svg_04_busy(frame: int, total: int = 16) -> str:
         else:
             orbits.append(sparkle_svg(px, py, 13 + 3.5 * math.sin(t * 4 * math.pi + i), fill="#FFFFFF", stroke="#1E153E", sw=2.4))
     return f'''<g filter="url(#drop)">
-      <g transform="translate(154,154) rotate({wag - 24:.2f})">
-        <image href="{ASSETS['tail']}" x="-14" y="-92" width="128" height="128" preserveAspectRatio="xMidYMid meet"/>
+      <g transform="translate(142,154) rotate({wag - 24:.2f})">
+        <image href="{ASSETS['tail']}" x="-14" y="-86" width="118" height="118" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle cx="128" cy="128" r="92" fill="none" stroke="#FFFFFF" stroke-width="11" opacity="0.90"/>
       <circle cx="128" cy="128" r="92" fill="none" stroke="url(#crystalRing)" stroke-width="6.5" stroke-dasharray="58 22" transform="rotate({orbit:.2f},128,128)"/>
