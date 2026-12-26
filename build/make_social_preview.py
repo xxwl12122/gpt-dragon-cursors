@@ -76,7 +76,7 @@ def main() -> None:
         draw = ImageDraw.Draw(canvas)
 
     draw.rounded_rectangle((222, 108, 326, 144), radius=18, fill=(214, 202, 255, 255))
-    draw.text((242, 112), "v1.0.0", font=f_ver, fill=(32, 24, 64, 255))
+    draw.text((242, 112), "v1.2.1", font=f_ver, fill=(32, 24, 64, 255))
     draw.rounded_rectangle((340, 108, 548, 144), radius=18, fill=(42, 32, 78, 220), outline=(214, 202, 255, 180), width=1)
     draw.text((362, 112), "Windows 11 / 10", font=f_ver, fill=(244, 240, 255, 255))
 

@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 
 if (-not $Theme -and -not $Size -and -not $NoPrompt) {
     Write-Host ""
-    Write-Host "=== GPT Dragon Cursors v1.0.0 安装向导 ===" -ForegroundColor Cyan
+    Write-Host "=== GPT Dragon Cursors v1.2.1 安装向导 ===" -ForegroundColor Cyan
 
     Write-Host "第一步：请选择配色主题：" -ForegroundColor Yellow
     Write-Host "  [1] 圣白龙晶 Pearl（珠光白紫 + 铂银描边 + 白龙角/白龙尾，推荐）"
